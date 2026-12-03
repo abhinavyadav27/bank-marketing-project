@@ -1,0 +1,7 @@
+model,accuracy,precision,recall,f1,stage,parameters
+Random Forest (tuned),0.885400,0.507000,0.756100,0.607000,sprint3,"{""n_estimators"": 200, ""min_samples_leaf"": 2, ""max_features"": ""sqrt"", ""max_depth"": null, ""class_weight"": ""balanced""}"
+Random Forest,0.905900,0.680000,0.369600,0.478900,sprint2,default
+Decision Tree,0.874300,0.462800,0.464100,0.463400,sprint2,default
+Logistic Regression,0.899000,0.627900,0.336500,0.438200,sprint2,default
+SVM,0.901100,0.663300,0.314700,0.426900,sprint2,default
+Naive Bayes,0.819300,0.328800,0.522700,0.403600,sprint2,default

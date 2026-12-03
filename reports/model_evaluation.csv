@@ -1,0 +1,7 @@
+model,training_accuracy,validation_accuracy,test_accuracy,train_records,validation_records,test_records,split
+Random Forest,0.999926,0.904114,0.905231,27126,9042,9043,stratified 60/20/20
+Random Forest (tuned),0.948868,0.880336,0.891739,27126,9042,9043,stratified 60/20/20
+Decision Tree,1.000000,0.871820,0.876921,27126,9042,9043,stratified 60/20/20
+Naive Bayes,0.842513,0.842955,0.849939,27126,9042,9043,stratified 60/20/20
+SVM,0.836283,0.837978,0.840208,27126,9042,9043,stratified 60/20/20
+Logistic Regression,0.831674,0.833997,0.836448,27126,9042,9043,stratified 60/20/20

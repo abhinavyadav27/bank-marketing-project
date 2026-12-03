@@ -1,0 +1,8 @@
+{
+  "selected_model": "Random Forest (tuned)",
+  "selection_metric": "f1",
+  "selection_value": 0.607,
+  "source_file": "models/experiments.csv",
+  "models_compared": 6,
+  "note": "Selected from the recorded Sprint experiment metrics; no model was retrained or replaced."
+}
