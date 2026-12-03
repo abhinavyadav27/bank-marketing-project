@@ -1,0 +1,14 @@
+# Existing experiment report configuration
+experiments:
+  path: models/experiments.csv
+
+selection:
+  metric: f1
+
+# Separate, reproducible model-comparison evaluation.
+# These models are trained only for comparison and do not replace models/model.pkl.
+random_state: 42
+evaluation:
+  data_path: data/bank.csv
+  validation_size: 0.20
+  test_size: 0.20

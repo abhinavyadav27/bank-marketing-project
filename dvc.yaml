@@ -1,0 +1,22 @@
+stages:
+  model_building:
+    cmd: python src/model_building.py --params params.yaml
+    deps:
+      - models/experiments.csv
+      - src/model_building.py
+      - params.yaml
+    outs:
+      - reports/model_comparison.csv
+      - reports/model_comparison.md
+      - reports/model_selection.json
+
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+      - src/model_evaluation.py
+      - src/preprocessing.py
+      - data/bank.csv
+      - models/config.json
+      - params.yaml
+    outs:
+      - reports/model_evaluation.csv

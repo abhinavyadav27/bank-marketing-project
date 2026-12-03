@@ -1,0 +1,58 @@
+schema: '2.0'
+stages:
+  model_building:
+    cmd: python src/model_building.py --params params.yaml
+    deps:
+    - path: models/experiments.csv
+      hash: md5
+      md5: 4d4e409a02bb9c103ad7435fcd5b5586
+      size: 528
+    - path: params.yaml
+      hash: md5
+      md5: 0b8576da367555dd0cdcfbcfa144caf7
+      size: 349
+    - path: src/model_building.py
+      hash: md5
+      md5: 84c9be3dfe47fedd594b9ef1a3bfd349
+      size: 4863
+    outs:
+    - path: reports/model_comparison.csv
+      hash: md5
+      md5: ea75e06546dac72ac34f5a05022b7422
+      size: 581
+    - path: reports/model_comparison.md
+      hash: md5
+      md5: ac6fdba340e75e3b00aedfa3fd5bfd56
+      size: 914
+    - path: reports/model_selection.json
+      hash: md5
+      md5: 848d2c05c35cca1e80287270bb2106e6
+      size: 280
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+    - path: data/bank.csv
+      hash: md5
+      md5: e6b0ca77f3f200ec5428e04dd104da53
+      size: 4610348
+    - path: models/config.json
+      hash: md5
+      md5: 151d56f1ee84b7ecda2d411269d75e38
+      size: 488
+    - path: params.yaml
+      hash: md5
+      md5: 0b8576da367555dd0cdcfbcfa144caf7
+      size: 349
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: 0297a095f3565ccc4319fa4ef11d4511
+      size: 4879
+    - path: src/preprocessing.py
+      hash: md5
+      md5: 710a511a6765b530dfed922980b1b699
+      size: 1468
+    outs:
+    - path: reports/model_evaluation.csv
+      hash: md5
+      md5: a3c953db99f935704cd716cbe5d28726
+      size: 581

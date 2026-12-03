@@ -1,0 +1,50 @@
+{
+    "timestamp": "2026-12-03T16:29:28.845500",
+    "project": "Bank Marketing Campaign Prediction",
+    "total_features_checked": 7,
+    "drifted_features": 3,
+    "results": [
+        {
+            "feature": "age",
+            "ks_statistic": 0.2945,
+            "p_value": 0.345544,
+            "drift_detected": false
+        },
+        {
+            "feature": "balance",
+            "ks_statistic": 0.6761,
+            "p_value": 0.000134,
+            "drift_detected": true
+        },
+        {
+            "feature": "day",
+            "ks_statistic": 0.5147,
+            "p_value": 0.009717,
+            "drift_detected": true
+        },
+        {
+            "feature": "duration",
+            "ks_statistic": 0.5475,
+            "p_value": 0.004658,
+            "drift_detected": true
+        },
+        {
+            "feature": "campaign",
+            "ks_statistic": 0.3354,
+            "p_value": 0.209976,
+            "drift_detected": false
+        },
+        {
+            "feature": "pdays",
+            "ks_statistic": 0.1668,
+            "p_value": 0.930146,
+            "drift_detected": false
+        },
+        {
+            "feature": "previous",
+            "ks_statistic": 0.1009,
+            "p_value": 0.999849,
+            "drift_detected": false
+        }
+    ]
+}
