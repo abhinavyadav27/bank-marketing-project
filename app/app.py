@@ -118,7 +118,9 @@ show("""
 .side-stat .val{font-size:19px;font-weight:700;color:#fff!important;}
 [data-testid="stMetric"]{background:#fff;padding:18px 20px;border-radius:14px;border:1px solid #dce5ef;box-shadow:0 2px 7px rgba(16,42,67,.05);}
 [data-testid="stMetricLabel"] *{color:#64748b!important;}
-[data-testid="stMetricValue"] *{color:#102f4c!important;}
+[data-testid="stMetricValue"]{overflow:visible!important;}
+[data-testid="stMetricValue"] *{color:#102f4c!important;font-size:clamp(1.15rem,1.8vw,1.8rem)!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;}
+[data-testid="stMetric"]{min-height:112px;overflow:visible!important;}
 .info-card{background:#fff;padding:22px;border-radius:13px;border:1px solid #dce5ef;margin:8px 0 14px;min-height:125px;}
 .info-card .ic-title{font-size:18px;font-weight:700;color:#102f4c!important;margin-bottom:8px;}
 .info-card .ic-text{color:#475569!important;line-height:1.6;}
@@ -194,8 +196,8 @@ with st.sidebar:
 # -----------------------------------------------------
 show("""
 <div class="main-header">
-  <div class="mh-title">🏦 Bank Marketing Campaign Analytics</div>
-  <p class="mh-sub">Intelligent customer subscription prediction and campaign performance monitoring using machine learning.</p>
+  <div class="mh-title">🏦 Bank Marketing Campaign MLOps Platform</div>
+  <p class="mh-sub">End-to-end machine learning, live customer prediction, model evaluation and data drift monitoring.</p>
 </div>
 """)
 
@@ -203,15 +205,61 @@ show("""
 # 6. TAB CONTENT
 # -----------------------------------------------------
 def render_overview():
-    show('<div class="section-title">Project Overview</div>')
-    st.write("This application uses machine learning to predict whether a bank customer is likely to subscribe to a term deposit.")
-    st.write("The system helps banks improve marketing decisions, identify potential customers and reduce unnecessary calls.")
+    show('<div class="section-title">MLOps Platform Overview</div>')
+    st.write("An end-to-end machine learning application for predicting bank term-deposit subscriptions, evaluating models and monitoring prediction data.")
+
+    # Read actual evaluation outputs when available; never invent model metrics.
+    evaluation, evaluation_path = read_first_report([
+        "model_evaluation.csv", "evaluation_details.csv", "model_metrics.csv"
+    ])
+    model_count = len(evaluation) if not evaluation.empty else None
+    best_model = "Not available"
+    best_accuracy = None
+    if not evaluation.empty:
+        model_col = next((c for c in evaluation.columns if c.lower() == "model"), None)
+        accuracy_col = next((c for c in evaluation.columns if c.lower() == "test_accuracy"), None)
+        if model_col and accuracy_col:
+            scores = pd.to_numeric(evaluation[accuracy_col], errors="coerce")
+            if scores.notna().any():
+                best_idx = scores.idxmax()
+                best_model = str(evaluation.loc[best_idx, model_col])
+                best_accuracy = float(scores.loc[best_idx])
+
+    prediction_count = 0
+    if LOG_PATH.exists():
+        try:
+            prediction_count = len(pd.read_csv(LOG_PATH))
+        except Exception:
+            prediction_count = 0
+
     st.divider()
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Dataset Records", DATASET_RECORDS)
     c2.metric("Input Features", INPUT_FEATURES)
-    c3.metric("Prediction Classes", "2")
-    c4.metric("Model Status", "Active" if model_status else "Unavailable")
+    c3.metric("Models Evaluated", str(model_count) if model_count is not None else "Report pending")
+    c4.metric("Prediction Model", "Active" if model_status else "Unavailable")
+
+    c5, c6, c7, c8 = st.columns(4)
+    c5.metric("Best Model", best_model)
+    c6.metric("Best Test Accuracy", f"{best_accuracy:.2%}" if best_accuracy is not None else "Not available")
+    c7.metric("Predictions Logged", f"{prediction_count:,}")
+    c8.metric("Deployment", "Streamlit App")
+
+    st.divider()
+    st.subheader("Machine Learning Lifecycle")
+    stages = [
+        ("01 · Data", "Bank Marketing dataset"),
+        ("02 · Preprocessing", "Cleaning and feature engineering"),
+        ("03 · Training", "Classification model experiments"),
+        ("04 · Evaluation", "Metrics and model comparison"),
+        ("05 · Deployment", "Streamlit application and Docker"),
+        ("06 · Monitoring", "Prediction history and drift checks"),
+    ]
+    cols = st.columns(3)
+    for i, (title, detail) in enumerate(stages):
+        with cols[i % 3]:
+            show(f'<div class="info-card"><div class="ic-title">{esc(title)}</div><div class="ic-text">{esc(detail)}</div></div>')
+
     st.divider()
     left, right = st.columns(2)
     with left:
@@ -219,16 +267,33 @@ def render_overview():
         st.write("The model analyses customer profile, financial information and campaign interaction details to estimate the likelihood of term-deposit subscription.")
         st.write("**Target:** `y` — yes / no")
         st.write("**Task:** Binary classification")
+        st.write("**Dataset:** 45,211 records with 16 input features")
     with right:
-        st.subheader("Application modules")
-        st.markdown("**Customer Prediction** — enter customer and campaign information.")
-        st.markdown("**Prediction History** — review saved prediction records.")
-        st.markdown("**Drift Monitoring** — compare prediction inputs with reference data.")
-        st.markdown("**Model Comparison** — inspect evaluation metrics generated by the ML pipeline.")
+        st.subheader("MLOps Components")
+        st.markdown("**Experimentation & Evaluation** — compare trained classification algorithms.")
+        st.markdown("**Pipeline Management** — DVC pipeline configuration and parameters.")
+        st.markdown("**Model Serving** — load the saved model for Streamlit predictions.")
+        st.markdown("**Monitoring** — record predictions and run data drift analysis.")
+
+    st.divider()
+    st.subheader("Project Assets")
+    asset_cols = st.columns(4)
+    assets = [
+        ("DVC Pipeline", ROOT / "dvc.yaml"),
+        ("Pipeline Parameters", ROOT / "params.yaml"),
+        ("Dockerfile", ROOT / "Dockerfile"),
+        ("Evaluation Report", evaluation_path),
+    ]
+    for col, (label, path) in zip(asset_cols, assets):
+        available = bool(path and Path(path).exists())
+        col.metric(label, "Available" if available else "Not found")
+
     if model_status:
-        note("success", "Prediction model loaded successfully.")
+        note("success", "Prediction model loaded successfully and is ready to serve customer predictions.")
     else:
         note("error", "Prediction model could not be loaded. See the sidebar for details.")
+    if evaluation.empty:
+        note("info", "Model evaluation report was not found. Model-count and best-model metrics will appear when the report is available.")
 
 
 JOBS = ["admin.", "blue-collar", "entrepreneur", "housemaid", "management", "retired", "self-employed", "services", "student", "technician", "unemployed", "unknown"]
