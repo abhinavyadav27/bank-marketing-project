@@ -131,25 +131,25 @@ The interactive application provides five main sections:
 Add your actual application screenshots in this section.
 
 ### 1. MLOps Dashboard
-![MLOps Dashboard](screenshots/dashboard.png)<img width="1920" height="2554" alt="mlops dashboard" src="https://github.com/user-attachments/assets/4fbd6775-c416-4cee-a3f0-4d4ab987f636" />
+<img width="1920" height="2554" alt="mlops dashboard" src="https://github.com/user-attachments/assets/4fbd6775-c416-4cee-a3f0-4d4ab987f636" />
 
 
 
 ### 2. Customer Prediction
-![Customer Prediction](screenshots/prediction.png)<img width="1920" height="2668" alt="mlopsprediction" src="https://github.com/user-attachments/assets/402cef17-00b2-49d0-a35e-430af158fcfc" /><img width="1920" height="2668" alt="mlopsprediction2" src="https://github.com/user-attachments/assets/49a8b421-9b84-4624-846c-6462c5a960b6" />
+<img width="1920" height="2668" alt="mlopsprediction" src="https://github.com/user-attachments/assets/402cef17-00b2-49d0-a35e-430af158fcfc" /><img width="1920" height="2668" alt="mlopsprediction2" src="https://github.com/user-attachments/assets/49a8b421-9b84-4624-846c-6462c5a960b6" />
 
 
 
 ### 3. Prediction History
-![Prediction History](screenshots/history.png)<img width="1920" height="1965" alt="prediction history" src="https://github.com/user-attachments/assets/b923db9c-c6d8-403d-b3b0-a6afe6d3d887" />
+<img width="1920" height="1965" alt="prediction history" src="https://github.com/user-attachments/assets/b923db9c-c6d8-403d-b3b0-a6afe6d3d887" />
 
 
 ### 4. Drift Monitoring
-![Drift Monitoring](screenshots/drift.png)<img width="1920" height="1965" alt="mlops drift" src="https://github.com/user-attachments/assets/cb507f3b-359d-4a8f-882b-94f8cf74751a" />
+<img width="1920" height="1965" alt="mlops drift" src="https://github.com/user-attachments/assets/cb507f3b-359d-4a8f-882b-94f8cf74751a" />
 
 
 ### 5. Model Comparison
-![Model Comparison](screenshots/model-comparison.png)<img width="1920" height="2077" alt="mlops modelcomparision" src="https://github.com/user-attachments/assets/a457e64e-61a8-465d-ac56-8d2823fbb430" />
+<img width="1920" height="2077" alt="mlops modelcomparision" src="https://github.com/user-attachments/assets/a457e64e-61a8-465d-ac56-8d2823fbb430" />
 
 
 ---
